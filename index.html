@@ -246,6 +246,48 @@
   @media (max-width: 560px) { .adm__stats { grid-template-columns: 1fr 1fr; } .adm__stat:nth-child(2) { border-inline-end: 0; } .adm__stat:nth-child(-n+2) { border-block-end: 1px solid var(--line); } .adm__row { grid-template-columns: auto 1fr; } .adm__st { grid-column: 2; justify-self: start; } }
 }
 
+/* Celular: barra de ação fixa ao alcance do polegar */
+@layer components {
+  .mdock { display: none; }
+  @media (max-width: 760px) {
+    .mdock { position: fixed; inset-inline: 0; inset-block-end: 0; z-index: 45; display: flex; gap: var(--space-2); padding: var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 94%, transparent); border-block-start: 1px solid var(--line); backdrop-filter: blur(8px); transform: translateY(110%); transition: transform var(--dur-m) var(--ease-out); }
+    .mdock.is-on { transform: none; }
+    .mdock__main { flex: 1; display: grid; place-items: center; min-block-size: 52px; padding-inline: var(--space-3); border-radius: var(--r); background: var(--accent); color: var(--accent-ink); font: 600 1rem/1.1 var(--font-b); text-decoration: none; text-align: center; }
+    .mdock__wa { flex: none; display: grid; place-items: center; inline-size: 52px; min-block-size: 52px; border: 1px solid var(--line); border-radius: var(--r); color: var(--ink); background: var(--surface, var(--bg)); }
+    .mdock__wa svg { inline-size: 24px; block-size: 24px; }
+    .mdock__wa span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+    .mdock:active { transition: none; }
+    body:has(#viewSite:not([hidden])) { padding-block-end: calc(76px + env(safe-area-inset-bottom)); }
+    .toast { inset-block-end: calc(84px + env(safe-area-inset-bottom)); }
+    .book { inline-size: 100vw; max-inline-size: 100vw; max-block-size: 92dvh; margin: auto 0 0; border-inline: 0; border-block-end: 0; border-radius: max(var(--r), 0px); }
+    .book[open] { animation: book-up var(--dur-m) var(--ease-out); }
+    .book__inner { padding: var(--space-4) var(--space-4) calc(var(--space-5) + env(safe-area-inset-bottom)); }
+    .book__send { position: sticky; inset-block-end: 0; z-index: 2; box-shadow: 0 -14px 14px -2px var(--surface, var(--bg)); }
+    .book__send[aria-disabled="true"] { opacity: 1; background: color-mix(in srgb, var(--accent) 50%, var(--surface, var(--bg))); }
+    .book__f :is(input, select, textarea) { font-size: 16px; }
+    .adm { padding-block-start: var(--space-5); }
+  }
+  @keyframes book-up { from { transform: translateY(40%); opacity: .4; } }
+}
+
+
+/* ===== Celular (a maioria chega pelo anúncio, no celular) ===== */
+@media (max-width: 760px) {
+  .grid > [style*="grid-column"] { grid-column: 1 / -1 !important; }
+  .eyebrow { font-size: .8125rem; }
+  .vrow { padding: var(--space-4) var(--space-4); column-gap: var(--space-3); row-gap: var(--space-2); }
+  .vrow > div:first-child { display: contents; }
+  .vrow h3 { grid-column: 1; grid-row: 1; align-self: start; }
+  .vrow p { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: .9375rem; }
+  .vrow__price { grid-row: 1; align-self: start; }
+  .vrow__when { grid-row: 3; font-size: .875rem; }
+  .stamp-btn { grid-row: 3 !important; min-block-size: 44px; }
+  .vrow__tag { font-size: .75rem; }
+  .top .pill { white-space: nowrap; padding-inline: var(--space-4); }
+  .hero .pill { inline-size: 100%; justify-content: center; min-block-size: 54px; }
+  .foot a { display: inline-flex; align-items: center; min-block-size: 44px; }
+  :is(input, select, textarea) { font-size: 16px; }
+}
 </style>
 </head>
 <body>
@@ -373,6 +415,11 @@
   <section id="tab-hr" role="tabpanel" class="adm__list" aria-label="Horários e dados" hidden></section>
 </main>
 <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+
+<nav class="mdock" id="mdock" aria-label="Ações rápidas">
+  <a class="mdock__main" href="#" data-book="">Marcar banho</a>
+  <a class="mdock__wa" id="mdockWa" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5 0 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg><span>WhatsApp</span></a>
+</nav>
 
 <script>
 const CFG = {
@@ -647,7 +694,18 @@ function route() {
   document.querySelectorAll("[data-switch]").forEach(a => { a.textContent = adm ? "Voltar ao site" : "Painel do dono"; a.href = adm ? "#topo" : "#admin"; });
   if (adm) { scrollTo(0, 0); $("admName").focus(); }
 }
-function renderAll() { SITE.render(S); renderAdmin(); }
+function renderAll() { SITE.render(S); renderAdmin(); const w = $("mdockWa"); if (w) w.href = `https://wa.me/${S.info.phone}?text=${encodeURIComponent("Olá, " + S.info.name + "! Vim pelo site.")}`; }
+/* barra fixa do celular: aparece depois da primeira tela e some no painel, no rodapé e com o agendamento aberto */
+(() => {
+  const d = $("mdock"); if (!d) return;
+  let footVis = false;
+  const upd = () => { const adm = !$("viewAdmin").hidden; d.classList.toggle("is-on", !adm && !footVis && !$("book").open && scrollY > innerHeight * .6); };
+  const f = document.querySelector("#viewSite footer, #viewSite .foot");
+  if (f && "IntersectionObserver" in window) new IntersectionObserver(es => { footVis = es[0].isIntersecting; upd(); }).observe(f);
+  addEventListener("scroll", upd, { passive: true }); addEventListener("hashchange", upd);
+  $("book").addEventListener("close", upd); new MutationObserver(upd).observe($("book"), { attributes: true, attributeFilter: ["open"] });
+  upd();
+})();
 addEventListener("hashchange", route);
 addEventListener("DOMContentLoaded", () => { SITE.init?.(); renderAll(); route(); });
 
